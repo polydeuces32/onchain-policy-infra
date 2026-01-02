@@ -12,3 +12,16 @@ docs/
 
 # Dotenv file
 .env
+
+# Foundry
+out/
+cache/
+
+# Node / Next
+node_modules/
+.next/
+.env.local
+
+# OS
+.DS_Store
+
