@@ -1,66 +1,58 @@
-## Foundry
+# On-Chain Policy Infrastructure
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+Composable, policy-gated smart contract infrastructure for secure escrow,
+institutional-grade approvals, and programmable release logic.
 
-Foundry consists of:
+> **Key principle**  
+> Contracts enforce rules.  
+> UI explains and reflects them — never overrides them.
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+---
 
-## Documentation
+## Why this exists
 
-https://book.getfoundry.sh/
+Most escrow systems rely on:
+- Single arbiters
+- Off-chain trust
+- Opaque release logic
+- Admin keys or upgrade paths that bypass users
 
-## Usage
+This project introduces **on-chain policy consensus**.
 
-### Build
+Funds move **only when multiple independent policies approve**.
+All enforcement is deterministic, auditable, and enforced by the EVM.
 
-```shell
-$ forge build
-```
+No silent overrides.  
+No off-chain enforcement.  
+No trusted UI assumptions.
 
-### Test
+---
 
-```shell
-$ forge test
-```
+## Core Architecture
 
-### Format
+Execution and decision-making are deliberately separated.
 
-```shell
-$ forge fmt
-```
+### Escrow
+- Holds ETH in a non-custodial contract
+- Enforces release and refund deadlines
+- Cannot release funds without gate approval
+- Always allows refunds after final deadline
 
-### Gas Snapshots
+### MultiPolicyGate
+- Aggregates decisions from multiple policies
+- Enforces N-of-M approval thresholds
+- Provides a single approval surface for the escrow
+- Can be paused or upgraded by governance if desired
 
-```shell
-$ forge snapshot
-```
+### Policies
+- Independent, composable modules
+- Stateless or stateful
+- Examples:
+  - Time-based constraints
+  - Allowlists / deny lists
+  - Velocity or amount limits
+  - Governance approvals
+  - Enterprise compliance rules
 
-### Anvil
+No single policy can unilaterally move funds.
 
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
