@@ -25,7 +25,6 @@ contract MultiPolicyGate {
     error GatePaused();
     error BadThreshold();
     error NoPolicies();
-    error PolicyIndexOutOfBounds();
 
     address public immutable OWNER;
     bool public paused;
